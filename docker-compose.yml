@@ -1,0 +1,53 @@
+# Removed the version attribute as it's obsolete
+services:
+  # MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: hospital-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: hospital
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: hospital_user
+      MYSQL_PASSWORD: hospital_password
+    ports:
+      # Changed port to 3307 since 3306 is already in use
+      - "3307:3306"
+    volumes:
+      # Named volume for persistent database storage
+      - db_data:/var/lib/mysql
+      # Initialization scripts (if needed)
+      - ./sql/init:/docker-entrypoint-initdb.d
+    networks:
+      - hospital-network
+
+  # Hospital Backend Application
+  hospital-backend:
+    build: .
+    container_name: hospital-backend-app
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/hospital
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    volumes:
+      # Volume for logs (if configured)
+      - app_logs:/app/logs
+    depends_on:
+      - db
+    networks:
+      - hospital-network
+
+# Define named volumes
+volumes:
+  db_data:
+    driver: local
+  app_logs:
+    driver: local
+
+# Define networks
+networks:
+  hospital-network:
+    driver: bridge
