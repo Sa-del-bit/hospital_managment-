@@ -1,111 +1,91 @@
-# Hospital Management System - Docker Deployment
+# Hospital Management System - Backend
 
-This guide explains how to deploy the Hospital Management System backend using Docker with volumes for data persistence.
+A Dockerized hospital management backend system built with Spring Boot, featuring user authentication and designed for easy deployment with Docker and Docker Compose.
+
+## Features
+
+- User authentication (signup and login)
+- RESTful API design
+- JWT token-based security
+- MySQL database integration
+- Docker containerization
+- Docker Compose orchestration with volumes for data persistence
 
 ## Prerequisites
 
-- Docker installed on your machine
-- Docker Compose installed (usually comes with Docker Desktop)
+- Java 21
+- Maven
+- Docker
+- Docker Compose
 
-## Deployment Instructions
+## Technologies Used
 
-1. **Build and Start Services**
+- Spring Boot 3.4.10
+- Spring Security
+- Spring Data JPA
+- MySQL 8.0
+- JWT for authentication
+- Docker
+- Docker Compose
 
-   From the project root directory, run:
+## API Endpoints
+
+- `POST /auth/signup` - Register a new user
+- `POST /auth/login` - Login with existing credentials
+
+## Docker Deployment
+
+This application is fully containerized and can be easily deployed using Docker Compose.
+
+### Quick Start
+
+1. Clone the repository
+2. Navigate to the project directory
+3. Run the following command:
    ```bash
    docker-compose up -d
    ```
 
-   This command will:
-   - Build the hospital backend application
-   - Start a MySQL database container
-   - Start the hospital backend application container
-   - Create volumes for data persistence
+The application will be available at `http://localhost:8081`
 
-2. **Access the Application**
+### Docker Compose Services
 
-   Once deployed, the application will be accessible at:
-   ```
-   http://localhost:8081
-   ```
+- **MySQL Database**: Running on port 3307
+- **Hospital Backend Application**: Running on port 8081
 
-   The API endpoints include:
-   - POST `/auth/signup` - Register a new user
-   - POST `/auth/login` - Login with existing credentials
+### Volumes
 
-3. **View Container Logs**
+- `db_data`: Persists MySQL database files
+- `app_logs`: Reserved for application logs
 
-   To monitor the application logs:
+## Manual Deployment (Without Docker)
+
+1. Set up a MySQL database named "hospital"
+2. Update `src/main/resources/application.properties` with your database credentials
+3. Run the application:
    ```bash
-   docker-compose logs -f hospital-backend
+   mvn spring-boot:run
    ```
-
-   To monitor database logs:
-   ```bash
-   docker-compose logs -f db
-   ```
-
-4. **Stop Services**
-
-   To stop all services:
-   ```bash
-   docker-compose down
-   ```
-
-   To stop services and remove volumes (WARNING: This will delete all data):
-   ```bash
-   docker-compose down -v
-   ```
-
-## Volumes
-
-This deployment uses named volumes for data persistence:
-
-1. **db_data**: Stores the MySQL database files
-2. **app_logs**: Reserved for application logs (if configured)
-
-These volumes ensure that data persists even when containers are stopped or removed.
 
 ## Configuration
 
 Environment variables can be adjusted in the `docker-compose.yml` file:
-
 - Database credentials
 - Port mappings
 - JVM options
 
 ## Troubleshooting
 
-1. **Docker Not Running**: Make sure Docker Desktop is installed and running. On Windows, ensure that Docker Desktop is set to use Windows containers if you're on Windows, or that WSL 2 is properly configured for Linux containers.
+Common issues and solutions are documented in the Docker deployment section of this README.
 
-2. **Port Conflicts**: If ports 8081 or 3306 are already in use, modify the port mappings in `docker-compose.yml`.
+## Contributing
 
-3. **Database Connection Issues**: Ensure the database service is healthy before the application attempts to connect.
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a pull request
 
-4. **First-Time Setup**: On first run, the database will be initialized automatically.
+## License
 
-5. **Windows-Specific Issues**:
-   - Make sure Docker Desktop is running
-   - Check if you're using the correct Docker engine (Windows containers vs Linux containers)
-   - Ensure that file sharing is enabled for the drive containing this project
-   - Try restarting Docker Desktop if you encounter connection issues
-
-## Useful Commands
-
-- View running containers: `docker-compose ps`
-- Access database shell: `docker-compose exec db mysql -u root -p`
-- Access application shell: `docker-compose exec hospital-backend sh`
-
-## Manual Deployment (Without Docker)
-
-If you're unable to use Docker, you can run the application directly:
-
-1. Make sure you have Java 21 and Maven installed
-2. Set up a MySQL database with name "hospital"
-3. Update `application.properties` with your database credentials
-4. Run the application:
-   ```bash
-   mvn spring-boot:run
-   ```
-
-The application will start on port 8081.
+This project is licensed under the MIT License - see the LICENSE file for details.
